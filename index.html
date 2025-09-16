@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Refuerzo Grado Sexto</title>
+    <!-- Incluye Tailwind CSS para un estilo moderno y responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Incluye Chart.js para generar gráficos dinámicos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1e293b;
+            color: #f0f4f8;
+        }
+        .container {
+            background-color: #2d3748;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.2), 0 5px 15px -5px rgba(0, 0, 0, 0.1);
+            max-width: 1100px;
+            width: 95%;
+            margin: 2rem auto;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-button {
+            @apply flex-1 py-3 px-6 rounded-full font-bold text-center text-gray-300 transition-all duration-300 cursor-pointer;
+        }
+        .nav-button.active {
+            @apply bg-indigo-600 text-white shadow-lg transform scale-105;
+        }
+        .nav-button:not(.active):hover {
+            @apply bg-gray-600 text-white;
+        }
+        .image-container {
+            width: 100%;
+            height: auto;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 2px solid #475569;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #475569;
+            padding: 0.75rem;
+            text-align: left;
+            color: #e2e8f0;
+        }
+        th {
+            background-color: #475569;
+            font-weight: 700;
+        }
+        tr:nth-child(even) {
+            background-color: #2d3748;
+        }
+        tr:nth-child(odd) {
+            background-color: #1e293b;
+        }
+        .option-label {
+            @apply flex items-center p-4 bg-gray-700 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-gray-600;
+        }
+        input[type="radio"]:checked + .option-label {
+            @apply bg-indigo-500 ring-2 ring-indigo-400;
+        }
+        .feedback {
+            display: none;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.75rem;
+        }
+        .feedback.correct {
+            @apply bg-green-700 text-green-100 border border-green-500;
+        }
+        .feedback.incorrect {
+            @apply bg-red-700 text-red-100 border border-red-500;
+        }
+        .button-primary {
+            @apply bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="container">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-2">Taller de Refuerzo Grado Sexto</h1>
+            <p class="text-gray-400 text-lg">Tu misión es investigar esta nueva especie y entender cómo su cuerpo y hábitos le permiten sobrevivir.</p>
+        </header>
+
+        <!-- Navegación por las secciones -->
+        <div class="flex flex-col md:flex-row justify-center mb-8 bg-gray-700 p-2 rounded-full shadow-inner space-y-2 md:space-y-0 md:space-x-4">
+            <button id="nav-part1" class="nav-button active">Parte 1</button>
+            <button id="nav-part2" class="nav-button">Parte 2</button>
+            <button id="nav-part3" class="nav-button">Parte 3</button>
+            <button id="nav-part4" class="nav-button">Parte 4</button>
+        </div>
+
+        <!-- Parte 1: Actividad Inicial -->
+        <section id="part1" class="section active flex-grow p-6 bg-gray-800 rounded-xl shadow-md">
+            <h2 class="text-3xl font-bold text-indigo-400 mb-4">Parte 1: Activación de Saberes Previos</h2>
+            <p class="text-lg mb-6 text-gray-300">
+                Como primer paso de nuestra investigación, debemos entender cómo está organizada el ave a nivel microscópico. En los siguientes esquemas, reconoce y clasifica los diferentes tipos de células. Luego, en tu grupo, organicen los niveles de organización celular, desde la célula hasta los órganos que componen los sistemas.
+            </p>
+            <div class="image-container mt-4">
+                <img src="https://i.imgur.com/ttSCsYP.png" alt="Diagrama de una ameba con sus partes señaladas." class="w-full h-auto rounded-lg">
+            </div>
+            <p class="text-sm italic mt-4 text-center md:text-left">
+                <strong class="text-xl md:text-2xl text-indigo-400 font-bold">
+                    Pregunta clave: ¿Cómo se diferencian las células de un ave de las de una persona?
+                </strong>
+            </p>
+        </section>
+
+        <!-- Parte 2: Actividad Central -->
+        <section id="part2" class="section flex-grow p-6 bg-gray-800 rounded-xl shadow-md">
+            <h2 class="text-3xl font-bold text-indigo-400 mb-4">Parte 2: Análisis de Datos y Situación Problema</h2>
+            <p class="text-lg mb-6 text-gray-300">
+                Un equipo de biólogos ha recopilado los siguientes datos sobre el ave en diferentes condiciones. Analiza la tabla y el gráfico para responder las preguntas con justificación.
+            </p>
+
+            <div class="overflow-x-auto rounded-lg shadow-inner mb-8 bg-gray-700">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Condición del Ave</th>
+                            <th>Velocidad de Reacción (segundos)</th>
+                            <th>Frecuencia Respiratoria (respiraciones/min)</th>
+                            <th>Nivel de Azúcar en Sangre (mg/dL)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>En reposo</td>
+                            <td>1.5</td>
+                            <td>12</td>
+                            <td>90</td>
+                        </tr>
+                        <tr>
+                            <td>Durante el vuelo</td>
+                            <td>0.5</td>
+                            <td>35</td>
+                            <td>140</td>
+                        </tr>
+                        <tr>
+                            <td>Después de alimentarse</td>
+                            <td>0.8</td>
+                            <td>15</td>
+                            <td>110</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Pregunta 1 -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <p class="font-semibold text-lg mb-4 text-gray-200">Pregunta 1: De acuerdo con los datos, ¿qué proceso biológico es la principal fuente de energía para el vuelo del ave?</p>
+                    <div class="space-y-3 mb-4 text-gray-300">
+                        <label class="block">
+                            <input type="radio" name="q1_option" value="a" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">A)</span> La fotosíntesis, ya que la luz solar es clave para las aves.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q1_option" value="b" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">B)</span> La respiración celular, que convierte el azúcar en energía utilizable.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q1_option" value="c" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">C)</span> El almacenamiento de glucógeno en el hígado.
+                            </span>
+                        </label>
+                         <label class="block">
+                            <input type="radio" name="q1_option" value="d" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">D)</span> La fermentación láctica.
+                            </span>
+                        </label>
+                    </div>
+                    <div class="mt-4">
+                        <label for="q1_justification" class="block text-gray-400 font-semibold mb-2">Justificación:</label>
+                        <textarea id="q1_justification" rows="3" class="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    </div>
+                    <button class="button-primary mt-4 w-full" onclick="checkAnswer('q1')">Verificar Respuesta</button>
+                    <div id="q1_feedback" class="feedback"></div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <p class="font-semibold text-lg mb-4 text-gray-200">Pregunta 2: La velocidad de reacción del ave se asocia con el funcionamiento de sus neuronas. ¿Qué analogía establece una relación más precisa con un circuito eléctrico?</p>
+                    <div class="space-y-3 mb-4 text-gray-300">
+                        <label class="block">
+                            <input type="radio" name="q2_option" value="a" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">A)</span> Un interruptor de luz, donde la neurona se enciende o apaga.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q2_option" value="b" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">B)</span> Un bombillo que se ilumina con la información.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q2_option" value="c" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">C)</span> El flujo de electrones en el cable, que es similar al impulso eléctrico en la neurona.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q2_option" value="d" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">D)</span> Una batería que almacena información.
+                            </span>
+                        </label>
+                    </div>
+                    <div class="mt-4">
+                        <label for="q2_justification" class="block text-gray-400 font-semibold mb-2">Justificación:</label>
+                        <textarea id="q2_justification" rows="3" class="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    </div>
+                    <button class="button-primary mt-4 w-full" onclick="checkAnswer('q2')">Verificar Respuesta</button>
+                    <div id="q2_feedback" class="feedback"></div>
+                </div>
+
+                <!-- Nueva sección de análisis de gráfico -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl mb-4 text-gray-200">Análisis de Gráfica: Oxígeno y Respiración</h3>
+                    <p class="mb-4 text-gray-300">El equipo de biólogos midió la cantidad de oxígeno que el ave consume por minuto en diferentes actividades. Analiza el gráfico y responde la pregunta.</p>
+                    <div class="w-full h-64 bg-gray-800 rounded-lg mb-4 flex justify-center items-center p-4">
+                         <canvas id="oxygenChart" class="w-full h-full"></canvas>
+                    </div>
+                    <p class="font-semibold text-lg mb-4 text-gray-200">Pregunta 3: ¿Qué conclusión puedes extraer sobre la relación entre el consumo de oxígeno y la actividad del ave, considerando el proceso de respiración celular?</p>
+                     <div class="space-y-3 mb-4 text-gray-300">
+                        <label class="block">
+                            <input type="radio" name="q3_option" value="a" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">A)</span> El ave consume menos oxígeno al volar porque el aire es más denso en las alturas.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q3_option" value="b" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">B)</span> El aumento en la frecuencia respiratoria no se relaciona con la energía, es solo una reacción al estrés.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q3_option" value="c" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">C)</span> El mayor consumo de oxígeno durante el vuelo indica una mayor demanda de energía, la cual se produce mediante la respiración celular.
+                            </span>
+                        </label>
+                         <label class="block">
+                            <input type="radio" name="q3_option" value="d" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">D)</span> El ave produce oxígeno a través de la fotosíntesis para obtener energía.
+                            </span>
+                        </label>
+                    </div>
+                    <div class="mt-4">
+                        <label for="q3_justification" class="block text-gray-400 font-semibold mb-2">Justificación:</label>
+                        <textarea id="q3_justification" rows="3" class="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    </div>
+                    <button class="button-primary mt-4 w-full" onclick="checkAnswer('q3')">Verificar Respuesta</button>
+                    <div id="q3_feedback" class="feedback"></div>
+                </div>
+
+                <!-- Pregunta 4: Nueva pregunta del gráfico -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <p class="font-semibold text-lg mb-4 text-gray-200">Pregunta 4: ¿Qué órgano principal del ave procesa el oxígeno que se consume, según lo que muestra el gráfico?</p>
+                     <div class="space-y-3 mb-4 text-gray-300">
+                        <label class="block">
+                            <input type="radio" name="q4_option" value="a" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">A)</span> El corazón.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q4_option" value="b" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">B)</span> Los pulmones.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q4_option" value="c" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">C)</span> El hígado.
+                            </span>
+                        </label>
+                         <label class="block">
+                            <input type="radio" name="q4_option" value="d" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">D)</span> El estómago.
+                            </span>
+                        </label>
+                    </div>
+                    <div class="mt-4">
+                        <label for="q4_justification" class="block text-gray-400 font-semibold mb-2">Justificación:</label>
+                        <textarea id="q4_justification" rows="3" class="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    </div>
+                    <button class="button-primary mt-4 w-full" onclick="checkAnswer('q4')">Verificar Respuesta</button>
+                    <div id="q4_feedback" class="feedback"></div>
+                </div>
+
+                <!-- Situación problema -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl mb-4 text-gray-200">Situación Problema: El Ave en un Entorno Contaminado</h3>
+                    <p class="mb-4 text-gray-300">Un biólogo observa que el ave vive cerca de una fábrica. El ave muestra una frecuencia respiratoria inusualmente alta, incluso cuando está en reposo. Sus niveles de azúcar en sangre también son más bajos de lo esperado.</p>
+                    <p class="mb-4 text-gray-300 font-semibold">Pregunta 5: Basándote en el conocimiento que has adquirido, ¿qué hipótesis propondrías para explicar este fenómeno? ¿Cómo podrías usar los datos de la tabla y los gráficos para respaldar tu hipótesis?</p>
+                     <div class="space-y-3 mb-4 text-gray-300">
+                        <label class="block">
+                            <input type="radio" name="q5_option" value="a" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">A)</span> La contaminación no afecta la respiración, sino que aumenta el consumo de agua del ave.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q5_option" value="b" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">B)</span> El ave está intentando eliminar toxinas, lo que acelera su metabolismo y consume más azúcar.
+                            </span>
+                        </label>
+                        <label class="block">
+                            <input type="radio" name="q5_option" value="c" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">C)</span> La contaminación hace que el ave retenga el oxígeno en su cuerpo, por eso respira más rápido.
+                            </span>
+                        </label>
+                         <label class="block">
+                            <input type="radio" name="q5_option" value="d" class="hidden">
+                            <span class="option-label">
+                                <span class="font-medium mr-2">D)</span> El ave respira más rápido para compensar la falta de glucosa en su dieta debido a la contaminación.
+                            </span>
+                        </label>
+                    </div>
+                    <div class="mt-4">
+                        <label for="q5_justification" class="block text-gray-400 font-semibold mb-2">Justificación:</label>
+                        <textarea id="q5_justification" rows="3" class="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    </div>
+                    <button class="button-primary mt-4 w-full" onclick="checkAnswer('q5')">Verificar Respuesta</button>
+                    <div id="q5_feedback" class="feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parte 3: Variación o Reto -->
+        <section id="part3" class="section flex-grow p-6 bg-gray-800 rounded-xl shadow-md">
+            <h2 class="text-3xl font-bold text-indigo-400 mb-4">Parte 3: Reto de Infografía</h2>
+            <p class="text-lg mb-6 text-gray-300">
+                ¡Es hora de profundizar! Tu reto es crear una infografía digital o en cartulina que compare el sistema de órganos del ave con el del ser humano. 
+            </p>
+            <ul class="list-disc list-inside space-y-2 text-gray-300">
+                <li><strong class="text-indigo-400">Identifica</strong> los órganos de los sistemas clave del ave y el ser humano.</li>
+                <li><strong class="text-indigo-400">Explica</strong> la importancia de al menos tres órganos en el ave.</li>
+                <li><strong class="text-indigo-400">Caracteriza</strong> las similitudes y diferencias entre los sistemas (ej. sistema respiratorio, digestivo).</li>
+            </ul>
+            <p class="text-lg mt-6 text-gray-300">
+                Este reto no solo refuerza tus conocimientos, sino que también te ayuda a comunicar ideas científicas de manera visual y creativa.
+            </p>
+        </section>
+
+        <!-- Parte 4: Vocabulario Científico -->
+        <section id="part4" class="section flex-grow p-6 bg-gray-800 rounded-xl shadow-md">
+            <h2 class="text-3xl font-bold text-indigo-400 mb-4">Parte 4: Vocabulario Científico</h2>
+            <p class="text-lg mb-6 text-gray-300">
+                Para comprender mejor los conceptos del taller, aquí tienes una lista de términos clave con sus definiciones y ejemplos de cómo se aplican en la vida real.
+            </p>
+            <div class="space-y-6">
+                <!-- Término 1: Célula -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl text-gray-200">Célula</h3>
+                    <p class="text-gray-300 mt-2">
+                        La unidad fundamental de todo ser vivo. Todos los organismos, desde los más pequeños hasta los más grandes, están compuestos por células.
+                    </p>
+                    <p class="text-sm italic text-gray-400 mt-2">
+                        En tu vida diaria: Tu piel, sangre y cada parte de tu cuerpo están formadas por millones de células que trabajan en equipo.
+                    </p>
+                </div>
+                <!-- Término 2: Respiración Celular -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl text-gray-200">Respiración Celular</h3>
+                    <p class="text-gray-300 mt-2">
+                        Proceso bioquímico por el cual las células descomponen la glucosa (azúcar) para liberar energía en forma de ATP, usando oxígeno.
+                    </p>
+                    <p class="text-sm italic text-gray-400 mt-2">
+                        En tu vida diaria: Cuando comes una galleta, tu cuerpo la convierte en glucosa. Luego, tus células usan la respiración celular para transformar esa glucosa en la energía que necesitas para correr, saltar o estudiar.
+                    </p>
+                </div>
+                <!-- Término 3: Neurona -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl text-gray-200">Neurona</h3>
+                    <p class="text-gray-300 mt-2">
+                        Célula especializada del sistema nervioso que transmite señales eléctricas y químicas, formando la base de la comunicación en el cuerpo.
+                    </p>
+                    <p class="text-sm italic text-gray-400 mt-2">
+                        En tu vida diaria: Cuando tocas algo caliente, tus neuronas envían una señal a tu cerebro para que retires la mano rápidamente.
+                    </p>
+                </div>
+                <!-- Término 4: Metabolismo -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl text-gray-200">Metabolismo</h3>
+                    <p class="text-gray-300 mt-2">
+                        Conjunto de reacciones químicas que ocurren en las células de los seres vivos para convertir los alimentos en energía, construir y reparar el cuerpo, y eliminar desechos.
+                    </p>
+                    <p class="text-sm italic text-gray-400 mt-2">
+                        En tu vida diaria: Tu metabolismo es lo que te permite digerir los alimentos. Si te sientes con mucha energía después de comer, es porque tu metabolismo está funcionando eficientemente.
+                    </p>
+                </div>
+                <!-- Término 5: Glucosa -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl text-gray-200">Glucosa</h3>
+                    <p class="text-gray-300 mt-2">
+                        Un tipo de azúcar simple que es la principal fuente de energía para las células de los seres vivos.
+                    </p>
+                    <p class="text-sm italic text-gray-400 mt-2">
+                        En tu vida diaria: Cuando comes pan o frutas, tu cuerpo los descompone en glucosa. Esta glucosa es como la gasolina para tus células.
+                    </p>
+                </div>
+                <!-- Término 6: Sistema Nervioso -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl text-gray-200">Sistema Nervioso</h3>
+                    <p class="text-gray-300 mt-2">
+                        Red de células especializadas (neuronas) que se encarga de transmitir información por todo el cuerpo, controlando y coordinando las acciones y sensaciones.
+                    </p>
+                    <p class="text-sm italic text-gray-400 mt-2">
+                        En tu vida diaria: Cuando juegas un videojuego, tu sistema nervioso envía señales desde tus ojos a tu cerebro y de tu cerebro a tus manos para que puedas reaccionar a tiempo.
+                    </p>
+                </div>
+                <!-- Término 7: Sistema Respiratorio -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl text-gray-200">Sistema Respiratorio</h3>
+                    <p class="text-gray-300 mt-2">
+                        Conjunto de órganos que se encargan del intercambio de gases con el ambiente, principalmente para tomar oxígeno y eliminar dióxido de carbono.
+                    </p>
+                    <p class="text-sm italic text-gray-400 mt-2">
+                        En tu vida diaria: Al respirar profundo antes de una carrera, tus pulmones se llenan de aire, y el sistema respiratorio se asegura de que tus músculos tengan suficiente oxígeno para darte energía.
+                    </p>
+                </div>
+                 <!-- Término 8: Órgano -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl text-gray-200">Órgano</h3>
+                    <p class="text-gray-300 mt-2">
+                        Estructura compuesta por varios tejidos que realizan una función específica en el cuerpo.
+                    </p>
+                    <p class="text-sm italic text-gray-400 mt-2">
+                        En tu vida diaria: El corazón es un órgano que bombea sangre. El estómago es otro, que se encarga de digerir la comida.
+                    </p>
+                </div>
+                 <!-- Término 9: Tejido -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl text-gray-200">Tejido</h3>
+                    <p class="text-gray-300 mt-2">
+                        Grupo de células similares que trabajan juntas para realizar una función específica.
+                    </p>
+                    <p class="text-sm italic text-gray-400 mt-2">
+                        En tu vida diaria: Tus músculos están hechos de tejido muscular. El tejido de tu piel te protege de los gérmenes.
+                    </p>
+                </div>
+                <!-- Término 10: ADN -->
+                <div class="p-6 bg-gray-700 rounded-lg border border-gray-600 shadow-inner">
+                    <h3 class="font-bold text-xl text-gray-200">ADN</h3>
+                    <p class="text-gray-300 mt-2">
+                        Ácido desoxirribonucleico, una molécula que contiene las instrucciones genéticas para el desarrollo y funcionamiento de todos los organismos vivos.
+                    </p>
+                    <p class="text-sm italic text-gray-400 mt-2">
+                        En tu vida diaria: El ADN en tus células determina características como el color de tus ojos y tu estatura. Es como el manual de instrucciones de tu cuerpo.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = {
+                'nav-part1': 'part1',
+                'nav-part2': 'part2',
+                'nav-part3': 'part3',
+                'nav-part4': 'part4'
+            };
+
+            const navButtons = document.querySelectorAll('.nav-button');
+            const contentSections = document.querySelectorAll('.section');
+
+            function showSection(sectionId) {
+                // Oculta todas las secciones
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                // Muestra la sección activa
+                document.getElementById(sectionId).classList.add('active');
+
+                // Actualiza el estado de los botones de navegación
+                navButtons.forEach(button => {
+                    button.classList.remove('active');
+                    if (button.id === `nav-${sectionId}`) {
+                        button.classList.add('active');
+                    }
+                });
+            }
+
+            // Asigna el evento click a cada botón de navegación
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    showSection(sections[button.id]);
+                });
+            });
+
+            // Muestra la primera sección por defecto al cargar la página
+            showSection('part1');
+
+            // Dibuja el gráfico de oxígeno
+            drawOxygenChart();
+        });
+
+        function drawOxygenChart() {
+            const ctx = document.getElementById('oxygenChart').getContext('2d');
+            const data = {
+                labels: ['En reposo', 'Vuelo a baja altitud', 'Vuelo a alta altitud'],
+                datasets: [{
+                    label: 'Consumo de O₂ (L/min)',
+                    data: [0.5, 2.5, 3.5],
+                    backgroundColor: [
+                        'rgba(99, 102, 241, 0.8)', // indigo-500
+                        'rgba(129, 140, 248, 0.8)', // indigo-400
+                        'rgba(165, 180, 252, 0.8)' // indigo-300
+                    ],
+                    borderColor: [
+                        'rgba(99, 102, 241, 1)',
+                        'rgba(129, 140, 248, 1)',
+                        'rgba(165, 180, 252, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            };
+            const options = {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#94a3b8' // gray-400
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#94a3b8' // gray-400
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            };
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: data,
+                options: options
+            });
+        }
+
+        function checkAnswer(questionId) {
+            let selectedOption;
+            let justification = '';
+            let isCorrect = false;
+            let feedbackText = '';
+
+            const feedbackElement = document.getElementById(questionId + '_feedback');
+            const radioOptions = document.querySelectorAll(`input[name="${questionId}_option"]`);
+            
+            radioOptions.forEach(radio => {
+                if (radio.checked) {
+                    selectedOption = radio.value;
+                }
+            });
+
+            justification = document.getElementById(questionId + '_justification').value.trim();
+
+            if (!selectedOption) {
+                 // Reemplazar alert con un modal simple o mensaje en la UI
+                const container = document.querySelector('.container');
+                const alertDiv = document.createElement('div');
+                alertDiv.innerHTML = `<div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+                                        <div class="bg-red-700 text-white p-6 rounded-lg shadow-xl text-center">
+                                            <p class="font-bold text-lg mb-4">Error</p>
+                                            <p>Por favor, selecciona una opción antes de verificar.</p>
+                                            <button class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full mt-4" onclick="this.parentElement.parentElement.remove()">Cerrar</button>
+                                        </div>
+                                      </div>`;
+                container.appendChild(alertDiv);
+                return;
+            }
+
+            // Lógica de validación para la pregunta 1
+            if (questionId === 'q1') {
+                if (selectedOption === 'b' && justification.length > 20) {
+                    isCorrect = true;
+                    feedbackText = '¡Respuesta correcta! La respiración celular es el proceso mediante el cual las células del ave (y las nuestras) convierten el azúcar de la sangre en la energía necesaria para todas sus actividades, como el vuelo. La justificación es clave para demostrar que comprendiste la relación entre los datos de la tabla y este proceso.';
+                } else if (selectedOption === 'b' && justification.length <= 20) {
+                    isCorrect = false;
+                    feedbackText = 'Tu respuesta es correcta, pero tu justificación es demasiado corta. Explica con más detalle por qué la respiración celular es el proceso correcto, basándote en los datos de la tabla (aumento de azúcar y respiración durante el vuelo).';
+                } else {
+                    isCorrect = false;
+                    feedbackText = 'Respuesta incorrecta. La fotosíntesis solo ocurre en plantas. El vuelo del ave requiere una gran cantidad de energía que se obtiene de la glucosa (azúcar en la sangre) a través de la respiración celular. Observa cómo la frecuencia respiratoria y los niveles de azúcar aumentan durante el vuelo. ¡Inténtalo de nuevo!';
+                }
+            }
+
+            // Lógica de validación para la pregunta 2
+            if (questionId === 'q2') {
+                if (selectedOption === 'c' && justification.length > 20) {
+                    isCorrect = true;
+                    feedbackText = '¡Respuesta correcta! Esta es una excelente analogía. Las neuronas transmiten impulsos eléctricos a través de sus axones, similar a cómo los electrones fluyen a través de un cable. Cuanto más rápido se transmite la señal (mayor velocidad de reacción), más eficiente es el circuito neuronal. Tu justificación demuestra que comprendiste el concepto.';
+                } else if (selectedOption === 'c' && justification.length <= 20) {
+                    isCorrect = false;
+                    feedbackText = 'Tu respuesta es correcta, pero la justificación es muy corta. Amplía tu explicación sobre por qué el flujo de electrones en un cable es una buena analogía para un impulso nervioso.';
+                } else {
+                    isCorrect = false;
+                    feedbackText = 'Respuesta incorrecta. El funcionamiento de las neuronas no es un simple encendido y apagado (interruptor) ni una iluminación (bombillo), sino un proceso de transmisión de impulsos eléctricos. Piensa en el flujo constante de información que permite la velocidad de reacción. ¡Inténtalo de nuevo!';
+                }
+            }
+
+            // Lógica de validación para la pregunta 3 (Gráfica de oxígeno)
+            if (questionId === 'q3') {
+                if (selectedOption === 'c' && justification.length > 20) {
+                    isCorrect = true;
+                    feedbackText = '¡Correcto! El gráfico muestra que a mayor actividad (vuelo a alta altitud), mayor es el consumo de oxígeno. Esto se debe a que la respiración celular necesita oxígeno para producir la energía (ATP) que los músculos del ave requieren para volar.';
+                } else {
+                    isCorrect = false;
+                    feedbackText = 'Incorrecto. La respiración celular requiere oxígeno para convertir la glucosa en energía. Por lo tanto, un aumento en la actividad, como el vuelo, provoca un mayor consumo de oxígeno. Revisa el gráfico y la relación que existe entre el nivel de actividad y el consumo de oxígeno.';
+                }
+            }
+
+            // Lógica de validación para la nueva pregunta 4
+            if (questionId === 'q4') {
+                if (selectedOption === 'b' && justification.length > 20) {
+                    isCorrect = true;
+                    feedbackText = '¡Respuesta correcta! Los pulmones son el órgano principal del sistema respiratorio que absorbe el oxígeno del aire. Un mayor consumo de oxígeno, como se ve en el gráfico, significa que los pulmones están trabajando más para satisfacer la demanda de energía del ave.';
+                } else {
+                    isCorrect = false;
+                    feedbackText = 'Respuesta incorrecta. Los pulmones son el órgano clave para el intercambio de gases y la absorción de oxígeno. Los otros órganos tienen funciones diferentes, como el bombeo de sangre (corazón) o la digestión (hígado y estómago).';
+                }
+            }
+
+            // Lógica de validación para la pregunta 5 (Situación problema)
+            if (questionId === 'q5') {
+                if (selectedOption === 'b' && justification.length > 20) {
+                    isCorrect = true;
+                    feedbackText = '¡Excelente! La contaminación puede causar que el ave tenga que trabajar más para eliminar toxinas de su cuerpo. Este proceso consume energía, lo que acelera su metabolismo (representado por una mayor frecuencia respiratoria) y gasta sus reservas de azúcar más rápidamente (mostrado por los niveles más bajos de glucosa). Has aplicado los conceptos correctamente a un nuevo escenario.';
+                } else {
+                    isCorrect = false;
+                    feedbackText = 'Incorrecto. La alta frecuencia respiratoria y los bajos niveles de azúcar sugieren que el ave está gastando mucha energía. La contaminación puede forzar al cuerpo a trabajar en exceso para limpiar toxinas, lo que acelera el metabolismo y consume sus fuentes de energía. Piensa en el metabolismo como una “máquina” que gasta combustible. ¿Por qué la contaminación haría que esa máquina trabaje más?';
+                }
+            }
+            
+            // Muestra la retroalimentación
+            feedbackElement.style.display = 'block';
+            feedbackElement.textContent = feedbackText;
+            if (isCorrect) {
+                feedbackElement.classList.add('correct');
+                feedbackElement.classList.remove('incorrect');
+            } else {
+                feedbackElement.classList.add('incorrect');
+                feedbackElement.classList.remove('correct');
+            }
+        }
+    </script>
+</body>
+</html>
